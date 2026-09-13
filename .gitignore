@@ -1,0 +1,13 @@
+#Arquivo com credenciais e configurações locais 
+.env
+
+#Cache gerado pelo Python
+__pycache__/
+*.pyc
+
+#Ambiente virtual Python
+.venv/
+venv/
+
+#Arquivos do VS Code específicos da máquina 
+.vscode/
