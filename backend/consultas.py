@@ -82,3 +82,26 @@ produto = buscar_produto_por_id(1)
 
 print("\nPRODUTO CONSULTADO:")
 print(produto)
+
+def buscar_historico_por_produto(produto_id):
+    conexao = conectar()
+    cursor = conexao.cursor()
+    
+    cursor.execute("""
+                   SELECT
+                        data,
+                        produto_id,
+                        nome,
+                        quantidade_vendida,
+                        faturamento
+                    FROM vw_vendas_diarias_produto
+                    WHERE produto_id = %s
+                    ORDER BY data;
+                   """, (produto_id,))
+    
+    historico = cursor.fetchall()
+    
+    cursor.close()
+    conexao.close()
+    
+    return historico
