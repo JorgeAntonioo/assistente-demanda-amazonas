@@ -5,10 +5,22 @@ from consultas import(
     buscar_historico_vendas,
     buscar_historico_por_produto
 )
+from servico_previsao import gerar_previsao_produto
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(
     title = "Assistente de Demanda Amazonas"
 )
+
+app.mount(
+    "/static", StaticFiles(directory="../frontend"),
+    name="static"
+)
+
+@app.get("/dashboard")
+def abrir_dashboard():
+    return FileResponse("../frontend/index.html")
 
 @app.get("/")
 def inicio():
@@ -105,3 +117,9 @@ def analisar_estoque(produto_id: int):
         "estoque_minimo": estoque_minimo,
         "status": status
     }
+    
+@app.get("/previsao/{produto_id}")
+def consultar_previsao(produto_id: int):
+    resultado = gerar_previsao_produto(produto_id)
+    
+    return resultado

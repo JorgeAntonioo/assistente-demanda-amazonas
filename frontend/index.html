@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assistente de Demanda</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Assistente de Demanda</h1>
+        <p>Gestão e previsão de demanda</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Selecionar produto</h2>
+
+            <select id="produto">
+                <option value="">Escolha um produto</option>
+            </select>
+        </section>
+
+        <section>
+            <h2>Informações do produto</h2>
+
+            <p>Estoque atual: <span id="estoque-atual">-</span></p>
+
+            <p>Estoque mínimo: <span id="estoque-minimo">-</span></p>
+        </section>
+
+        <section>
+            <h2>Previsão de demanda</h2>
+
+            <p>Data: <span id="data-previsao">-</span></p>
+
+            <p>
+                Quantidade prevista:
+                <span id="demanda-prevista">-</span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Recomendação</h2>
+
+            <p id="recomendacao">
+                Selecione um produto para realizar a análise.
+            </p>
+
+            <p>
+                Quantidade sugerida para compra:
+                <span id="quantidade-compra">-</span>
+            </p>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
