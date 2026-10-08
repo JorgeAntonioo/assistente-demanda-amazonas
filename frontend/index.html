@@ -17,50 +17,646 @@
         <p>Gestão e previsão de demanda</p>
     </header>
 
-    <main>
 
-        <section>
-            <h2>Selecionar produto</h2>
+    <main class="app-layout">
 
-            <select id="produto">
-                <option value="">Escolha um produto</option>
-            </select>
-        </section>
+        <!-- ========================= -->
+        <!-- MENU LATERAL -->
+        <!-- ========================= -->
 
-        <section>
-            <h2>Informações do produto</h2>
+        <aside class="menu-lateral">
 
-            <p>Estoque atual: <span id="estoque-atual">-</span></p>
+            <div class="menu-titulo">
+                Menu
+            </div>
 
-            <p>Estoque mínimo: <span id="estoque-minimo">-</span></p>
-        </section>
+            <button
+                class="menu-item ativo"
+                data-pagina="pagina-dashboard"
+                type="button"
+            >
+                Visão geral
+            </button>
 
-        <section>
-            <h2>Previsão de demanda</h2>
+            <button
+                class="menu-item"
+                data-pagina="pagina-produtos"
+                type="button"
+            >
+                Produtos
+            </button>
 
-            <p>Data: <span id="data-previsao">-</span></p>
+            <button
+                class="menu-item"
+                data-pagina="pagina-vendas"
+                type="button"
+            >
+                Vendas
+            </button>
 
-            <p>
-                Quantidade prevista:
-                <span id="demanda-prevista">-</span>
-            </p>
-        </section>
+            <button
+                class="menu-item"
+                data-pagina="pagina-estoque"
+                type="button"
+            >
+                Estoque
+            </button>
 
-        <section>
-            <h2>Recomendação</h2>
+            <button
+                class="menu-item"
+                data-pagina="pagina-assistente"
+                type="button"
+            >
+                Assistente
+            </button>
 
-            <p id="recomendacao">
-                Selecione um produto para realizar a análise.
-            </p>
+        </aside>
 
-            <p>
-                Quantidade sugerida para compra:
-                <span id="quantidade-compra">-</span>
-            </p>
-        </section>
+
+        <!-- ========================= -->
+        <!-- CONTEÚDO PRINCIPAL -->
+        <!-- ========================= -->
+
+        <div class="conteudo-principal">
+
+
+            <!-- ========================= -->
+            <!-- VISÃO GERAL -->
+            <!-- ========================= -->
+
+            <div
+                id="pagina-dashboard"
+                class="pagina ativa"
+            >
+
+                <div class="titulo-pagina">
+
+                    <h2>Visão geral</h2>
+
+                    <p>
+                        Acompanhe estoque, previsão e histórico de vendas.
+                    </p>
+
+                </div>
+
+
+                <!-- PRODUTO -->
+
+                <section class="card-selecao-produto">
+
+                    <div class="cabecalho-card">
+
+                        <div>
+
+                            <h2>Produto</h2>
+
+                            <p>
+                                Selecione o produto que deseja analisar.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="botao-editar"
+                        >
+                            Editar produto
+                        </button>
+
+                    </div>
+
+
+                    <div class="campos-produto">
+
+                        <input
+                            type="text"
+                            id="pesquisa-produto"
+                            placeholder="Pesquisar produto..."
+                        >
+
+
+                        <select id="produto">
+
+                            <option value="">
+                                Escolha um produto
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INDICADORES -->
+
+                <div class="cards-indicadores">
+
+                    <section class="card-indicador">
+
+                        <span class="titulo-indicador">
+                            Estoque atual
+                        </span>
+
+                        <strong id="estoque-atual">
+                            -
+                        </strong>
+
+                        <small>
+                            unidades disponíveis
+                        </small>
+
+                    </section>
+
+
+                    <section class="card-indicador">
+
+                        <span class="titulo-indicador">
+                            Estoque mínimo
+                        </span>
+
+                        <strong id="estoque-minimo">
+                            -
+                        </strong>
+
+                        <small>
+                            limite definido
+                        </small>
+
+                    </section>
+
+
+                    <section class="card-indicador card-previsao">
+
+                        <span class="titulo-indicador">
+                            Demanda prevista
+                        </span>
+
+                        <strong id="demanda-prevista">
+                            -
+                        </strong>
+
+                        <small>
+                            unidades
+                        </small>
+
+                        <p class="data-previsao">
+
+                            Previsão para:
+
+                            <span id="data-previsao">
+                                -
+                            </span>
+
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+                <!-- GRÁFICO + RECOMENDAÇÃO -->
+
+                <div class="grade-analise">
+
+                    <section class="secao-grafico">
+
+                        <div class="cabecalho-card">
+
+                            <div>
+
+                                <h2>
+                                    Histórico de vendas
+                                </h2>
+
+                                <p class="descricao-grafico">
+                                    Evolução das vendas do produto selecionado.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="grafico-container">
+
+                            <canvas id="grafico-vendas"></canvas>
+
+                        </div>
+
+                    </section>
+
+
+                    <section class="card-recomendacao"> <!--começa aqui-->
+
+                        <h2>
+                            Recomendação
+                        </h2>
+
+                        <div class="status-recomendacao">
+
+                            <div
+                                id="icone-recomendacao"
+                                class="icone-recomendacao status-neutro">
+                                i
+                            </div>
+
+                            <div class="texto-status">
+
+                                <strong id="status-recomendacao">
+                                    Aguardando análise
+                                </strong>
+
+                                <p id="recomendacao">
+                                    Selecione um produto para realizar a análise
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="compra-sugerida">
+
+                            <span>
+                                Compra sugerida
+                            </span>
+
+                            <strong id="quantidade-compra">
+                                -
+                            </strong>
+
+                            <small>
+                                unidades
+                            </small>
+                        </div>
+                    </section> <!--Finaliza aqui-->
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- PRODUTOS -->
+            <!-- ========================= -->
+
+            <div
+                id="pagina-produtos"
+                class="pagina"
+            >
+
+                <div class="titulo-pagina">
+
+                    <h2>Produtos</h2>
+
+                    <p>
+                        Cadastre e atualize os produtos do sistema.
+                    </p>
+
+                </div>
+
+
+                <section class="secao-cadastro">
+
+                    <h2>
+                        Cadastrar produto
+                    </h2>
+
+
+                    <form id="form-produto">
+
+                        <input
+                            type="text"
+                            id="nome-produto"
+                            placeholder="Nome do produto"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="categoria-produto"
+                            placeholder="Categoria"
+                            required
+                        >
+
+                        <input
+                            type="number"
+                            id="preco-produto"
+                            placeholder="Preço de venda"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                        <input
+                            type="number"
+                            id="custo-produto"
+                            placeholder="Custo unitário"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                        <input
+                            type="number"
+                            id="estoque-produto"
+                            placeholder="Estoque inicial"
+                            min="0"
+                            required
+                        >
+
+                        <input
+                            type="number"
+                            id="estoque-minimo-produto"
+                            placeholder="Estoque mínimo"
+                            min="0"
+                            required
+                        >
+
+
+                        <button type="submit">
+                            Cadastrar produto
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="botao-cancelar-edicao"
+                            class="oculto"
+                        >
+                            Cancelar edição
+                        </button>
+
+
+                        <p id="mensagem-cadastro"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- VENDAS -->
+            <!-- ========================= -->
+
+            <div
+                id="pagina-vendas"
+                class="pagina"
+            >
+
+                <div class="titulo-pagina">
+
+                    <h2>Vendas</h2>
+
+                    <p>
+                        Registre novas vendas e acompanhe o estoque disponível.
+                    </p>
+
+                </div>
+
+
+                <section class="secao-venda">
+
+                    <h2>
+                        Registrar venda
+                    </h2>
+
+
+                    <form id="form-venda">
+
+                        <select
+                            id="produto-venda"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione o produto
+                            </option>
+
+                        </select>
+
+
+                        <input
+                            type="number"
+                            id="quantidade-venda"
+                            placeholder="Quantidade"
+                            min="1"
+                            required
+                        >
+
+
+                        <div class="resumo-venda">
+
+                            <p>
+                                Preço unitário:
+                                R$ <span id="preco-venda">-</span>
+                            </p>
+
+                            <p>
+                                Estoque disponível:
+                                <span id="estoque-venda">-</span>
+                            </p>
+
+                            <p>
+                                Total:
+                                R$ <span id="total-venda">-</span>
+                            </p>
+
+                        </div>
+
+
+                        <button type="submit">
+                            Registrar venda
+                        </button>
+
+
+                        <p id="mensagem-venda"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- ESTOQUE -->
+            <!-- ========================= -->
+
+            <div
+                id="pagina-estoque"
+                class="pagina"
+            >
+
+                <div class="titulo-pagina">
+
+                    <h2>Estoque</h2>
+
+                    <p>
+                        Registre entradas e reposições de produtos.
+                    </p>
+
+                </div>
+
+
+                <section class="secao-estoque">
+
+                    <h2>
+                        Entrada de estoque
+                    </h2>
+
+
+                    <form id="form-estoque">
+
+                        <select
+                            id="produto-estoque"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione o produto
+                            </option>
+
+                        </select>
+
+
+                        <input
+                            type="number"
+                            id="quantidade-estoque"
+                            placeholder="Quantidade adicionada"
+                            min="1"
+                            required
+                        >
+
+
+                        <div class="resumo-estoque">
+
+                            <p>
+                                Estoque atual:
+
+                                <span id="estoque-atual-entrada">
+                                    -
+                                </span>
+
+                            </p>
+
+                        </div>
+
+
+                        <button type="submit">
+                            Adicionar ao estoque
+                        </button>
+
+
+                        <p id="mensagem-estoque"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- ASSISTENTE -->
+            <!-- ========================= -->
+
+            <div
+                id="pagina-assistente"
+                class="pagina"
+            >
+
+                <div class="titulo-pagina">
+
+                    <h2>Assistente</h2>
+
+                    <p>
+                        Consulte vendas, estoque, previsão e reposição.
+                    </p>
+
+                </div>
+
+
+                <section class="secao-assistente">
+
+                    <div class="perguntas-exemplo">
+
+                        <button
+                            type="button"
+                            class="pergunta-exemplo"
+                            data-pergunta="Qual produto vendeu mais?"
+                        >
+                            Qual produto vendeu mais?
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="pergunta-exemplo"
+                            data-pergunta="Quais produtos estão com estoque baixo?"
+                        >
+                            Produtos com estoque baixo
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="pergunta-exemplo"
+                            data-pergunta="Qual a previsão da Bolacha?"
+                        >
+                            Previsão da Bolacha
+                        </button>
+
+                    </div>
+
+
+                    <div id="chat-assistente">
+
+                        <div class="mensagem-chat assistente">
+
+                            <strong>
+                                Assistente
+                            </strong>
+
+                            <p>
+                                Olá! Posso ajudar com informações
+                                sobre vendas, estoque, previsão
+                                e reposição.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="form-assistente">
+
+                        <input
+                            type="text"
+                            id="pergunta-assistente"
+                            placeholder="Digite sua pergunta..."
+                            autocomplete="off"
+                            required
+                        >
+
+
+                        <button type="submit">
+                            Enviar
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
 
     </main>
 
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/static/script.js"></script>
 
 </body>
